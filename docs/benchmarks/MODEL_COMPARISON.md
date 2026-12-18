@@ -1,64 +1,16 @@
-# Model Comparison
+# Model and protocol comparison
 
-Model comparison must be deterministic, reproducible, and privacy-safe.
+Compare models or capture protocols under a declared common objective. Record benchmark and contract versions, model/policy identities, dataset eligibility and split, supported groups, protocol, execution target, seed policy and machine/workload. Explain differences rather than treating incompatible results as equivalent.
 
-## Comparison rules
+| Dimension | Evidence |
+|---|---|
+| Age eligibility | Correct/incorrect and inconclusive outcomes with denominators and uncertainty |
+| PAD | Bona fide and attack-class errors, separate physical and digital threats |
+| Fairness | Supported subgroup and intersection comparisons |
+| Robustness and stability | Defined perturbations, repeated runs, sample support and outcome changes |
+| Performance | Comparable latency, throughput, resources, errors and workload |
+| Reproducibility | Recorded provenance, limitations and repeatability evidence |
 
-Models may be compared only when the report declares:
+Single-frame and multiframe protocols require their own evaluation, including inter-frame error dependence and disagreement handling. A faster model or a lower observed error in a small corpus is not necessarily better in the intended environment. A comparison is not established merely because both components pass contract tests.
 
-- same benchmark_version
-- same contract_version
-- same dataset or documented dataset difference
-- same dataset split
-- same machine or documented machine difference
-- same benchmark target
-- same deterministic seed policy
-
-## Comparable metrics
-
-Allowed metrics include:
-
-- latency
-- throughput
-- public decision distribution
-- aggregate public score distribution
-- stability metrics
-- calibration metrics
-- reproducibility status
-
-## Forbidden metrics
-
-Reports must not expose:
-
-- raw model scores
-- confidence
-- estimated_age
-- internal thresholds
-- internal margins
-- score components
-- model paths
-- downstream raw responses
-
-## Model identifiers
-
-Reports may use stable model identifiers.
-
-Reports must not expose runtime model paths.
-
-## Interpretation
-
-A faster model is not automatically better.
-
-A model comparison must distinguish:
-
-- latency
-- stability
-- calibration behavior
-- public decision consistency
-- documented dataset limitations
-
-## Public communication
-
-Model comparison reports must avoid absolute claims.
-
-Age Decision produces probabilistic decisions, not legal age proof.
+No comprehensive comparative model ranking, independently validated PAD accuracy or production capture-protocol superiority is claimed for v2.6.0. Follow [Calibration reporting](CALIBRATION_REPORTING.md) and [Runtime measurement](MACHINE_CHARACTERISTICS.md). Publish only authorized aggregate decision metrics; never publish private scores, model outputs, internal policy parameters or individual records.

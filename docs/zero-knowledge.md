@@ -1,55 +1,7 @@
-<h1>Zero Knowledge</h1>
+# Proof readiness and Zero Knowledge
 
-Age Decision is currently proof-ready, not proof-generating.
+Age Decision is proof-ready in its public contract, not a Zero Knowledge proof generator. Proof-related metadata, such as claim type, status or requested age boundary when present, is not a cryptographic proof or evidence of a person's identity.
 
-The system exposes response structures that can later support verifiable claims without exposing unnecessary internal data.
+The long-term objective is to let a relying party verify an age-related claim without receiving an image, estimated age, raw model output or private policy details. Such a proof would need to define what was actually verified, the trust assumptions and how it is bound to the relevant request and configuration. It would not by itself establish the truth of a probabilistic inference.
 
-<hr>
-
-<h2>Goal</h2>
-
-The long-term goal is to support verification flows where a relying party can verify an age-related claim without seeing:
-
-- the raw image
-- the estimated age
-- internal model outputs
-- downstream service internals
-
-<hr>
-
-<h2>Current state</h2>
-
-Current services may expose metadata such as:
-
-- proof readiness
-- claim type
-- proof status
-- decision threshold
-
-This metadata is a contract placeholder.
-
-It is not a cryptographic proof.
-
-<hr>
-
-<h2>Future direction</h2>
-
-Future work may include:
-
-- signed verification results
-- proof verification endpoints
-- reusable Credona claim envelope
-- verifier-side SDK helpers
-- proof-friendly response parsing
-- external verification examples
-
-<hr>
-
-<h2>Non-goals</h2>
-
-The project does not currently provide:
-
-- real Zero Knowledge proof generation
-- legal proof of age
-- identity binding
-- reusable identity credential issuance
+Signed calibration policies, artifact hashes and internal benchmark attestations serve different purposes. They do not implement Zero Knowledge proofs, remote hardware attestation or user-bound reusable credentials. Future signed results, proof verification, proof of possession and privacy-preserving credentials require their own protocol and qualification; see the [roadmap](../ROADMAP.md).

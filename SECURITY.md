@@ -1,64 +1,13 @@
-<h1>Security Policy</h1>
+# Security policy
 
-Age Decision handles image inputs and inference metadata.
+Report issues affecting image handling, inference metadata, public contracts, dependency security, authorization, logging, runtime configuration or release integrity.
 
-Security and privacy issues should be treated carefully.
+## Reporting
 
-<hr>
+Use a private GitHub security advisory in the affected component repository when available. For cross-component issues, use this repository's private reporting channel. Include the affected version, a minimal safe reproduction, impact and any suggested mitigation. Do not post real user images, credentials, private policy material or exploit details in public issues.
 
-<h2>Supported scope</h2>
+## Security and privacy requirements
 
-Security reports may concern:
+Uploaded images must not be retained by Age Decision inference services or exposed through logs, errors or downstream responses. Public filters must exclude raw inference outputs, private calibration details, image data and internal exceptions. Privacy protection is not a runtime option. Deployers must also protect proxies, storage, logs and other operational systems; source-code safeguards alone do not establish production security.
 
-- image handling
-- data leakage
-- unsafe logging
-- exposed secrets
-- dependency vulnerabilities
-- unsafe Docker configuration
-- API error information exposure
-- request tracing issues
-- response contract leaks
-
-<hr>
-
-<h2>Privacy expectations</h2>
-
-The system should not:
-
-- persist uploaded images by default
-- store biometric templates
-- log raw images
-- log base64 payloads
-- expose internal exceptions to public clients
-- expose downstream internals unless explicitly configured
-
-<hr>
-
-<h2>Reporting</h2>
-
-Open a private security advisory on the relevant GitHub repository when possible.
-
-If the issue affects the full ecosystem, report it from this central repository.
-
-<hr>
-
-<h2>Responsible disclosure</h2>
-
-Please provide:
-
-- affected repository
-- affected endpoint or component
-- reproduction steps
-- expected impact
-- suggested mitigation if available
-
-Do not publish exploit details publicly before maintainers have had time to investigate.
-
-<hr>
-
-<h2>Dependency security</h2>
-
-The project uses automated dependency scanning and CodeQL where applicable.
-
-Security updates are handled in the repository affected by the dependency.
+Follow the [privacy requirements](docs/privacy.md) and the applicable component security guidance. Dependency scanning and artifact checks support review but do not establish that a release has no vulnerabilities. Security fixes are qualified in the owning repository; reported vulnerabilities and publication decisions remain separate from scientific benchmark certification.

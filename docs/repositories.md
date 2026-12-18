@@ -1,147 +1,16 @@
-<h1>Repository Map</h1>
+# Repository map
 
-This document defines where information should live across the Age Decision ecosystem.
+| Repository | Owns | Does not own |
+|---|---|---|
+| [`age-decision`](https://github.com/credona/age-decision) | Shared documentation, governance, roadmap and authorized evidence when available | Component implementation or release execution |
+| [`age-decision-core`](https://github.com/credona/age-decision-core) | Age inference, decision policy, models and Core contract | PAD or commercial orchestration |
+| [`age-decision-antispoof`](https://github.com/credona/age-decision-antispoof) | Still-image PAD, models and AntiSpoof contract | Age inference or identity verification |
+| [`age-decision-api`](https://github.com/credona/age-decision-api) | Public verification contract and downstream orchestration | Scientific experiments or commercial billing |
+| [`age-decision-js`](https://github.com/credona/age-decision-js) | Typed client, errors, request and response handling | Server-side inference, scoring or private policy consumption |
+| `age-decision-benchmark` (private) | Scientific evaluation, calibration governance, reproducibility and internal release evidence | Production inference, customer platform or public API contracts |
 
-<hr>
+Each technical repository owns its tests, local development workflow, metadata and changelog. Shared engineering tooling may provide reusable CI primitives; it must not centralize component test suites. The planned release orchestrator will coordinate releases and versioning, not replace these responsibilities.
 
-<h2>Central repository</h2>
+This repository remains the source of shared documentation until the planned central website migration. Keep one authoritative location per topic; link to the component's versioned usage, models and contracts instead of copying them.
 
-Repository:
-
-```text
-credona/age-decision
-```
-
-Contains:
-
-- global project overview
-- architecture overview
-- privacy model
-- scoring model
-- Zero Knowledge direction
-- research references
-- governance
-- security policy
-
-Does not contain:
-
-- implementation details for each service
-- per-repository changelogs
-- service-specific test instructions
-- model runtime configuration
-
-<hr>
-
-<h2>Core repository</h2>
-
-Repository:
-
-```text
-credona/age-decision-core
-```
-
-Contains:
-
-- age estimation service
-- face detection
-- decision policy
-- core API contract
-- core model documentation
-- core benchmark notes
-
-Recommended docs:
-
-```text
-docs/usage.md
-docs/models.md
-docs/benchmarks.md
-CHANGELOG.md
-CONTRIBUTING.md
-```
-
-<hr>
-
-<h2>AntiSpoof repository</h2>
-
-Repository:
-
-```text
-credona/age-decision-antispoof
-```
-
-Contains:
-
-- anti-spoofing service
-- still-image spoof detection
-- model and heuristic fusion
-- anti-spoof score contract
-- anti-spoof benchmark notes
-
-Recommended docs:
-
-```text
-docs/usage.md
-docs/models.md
-docs/benchmarks.md
-CHANGELOG.md
-CONTRIBUTING.md
-```
-
-<hr>
-
-<h2>API repository</h2>
-
-Repository:
-
-```text
-credona/age-decision-api
-```
-
-Contains:
-
-- public gateway
-- orchestration
-- global decision aggregation
-- public verification contract
-- global score computation
-
-Recommended docs:
-
-```text
-docs/usage.md
-CHANGELOG.md
-CONTRIBUTING.md
-```
-
-<hr>
-
-<h2>JS SDK repository</h2>
-
-Repository:
-
-```text
-credona/age-decision-js
-```
-
-Contains:
-
-- TypeScript and JavaScript client
-- typed request and response contracts
-- retry and timeout handling
-- SDK usage examples
-
-Recommended docs:
-
-```text
-docs/usage.md
-CHANGELOG.md
-CONTRIBUTING.md
-```
-
-<hr>
-
-<h2>Documentation rule</h2>
-
-One topic should have one source of truth.
-
-Do not copy the same explanation across multiple repositories.
+See [Governance](../GOVERNANCE.md) and [Roadmap](../ROADMAP.md).

@@ -1,91 +1,20 @@
-<h1>Contributing</h1>
+# Contributing
 
-Thank you for your interest in contributing to Age Decision.
+This repository contains shared documentation and the Age Decision [roadmap](ROADMAP.md). Code changes belong in the relevant [technical repository](docs/repositories.md).
 
-This repository contains global documentation and project-level coordination.
+## Contributions
 
-Code contributions should usually be made in the relevant technical repository.
+- Keep changes focused, explain their purpose and preserve public compatibility unless a breaking change is explicitly intended.
+- Follow the owning repository's local validation workflow and keep its tests with the implementation.
+- Update the authoritative documentation and component changelog when behavior changes; avoid cross-repository duplication.
+- Use conventional commits, for example `docs: clarify calibration evidence` or `fix: preserve inconclusive decisions`.
 
-<hr>
+## Scientific contributions
 
-<h2>Repositories</h2>
+Cite model, dataset and research references, record applicable rights and separate upstream claims from local evidence. Distinguish contract tests, synthetic tests, observed experiments and production measurements. Follow the [benchmark methodology](docs/benchmarks/README.md), including dataset separation, provenance and privacy rules. Do not infer independence from missing training-data information or describe an unavailable evaluation as successful.
 
-- Core: age estimation and decision policy
-- AntiSpoof: still-image anti-spoofing
-- API: public gateway and orchestration
-- JS SDK: TypeScript and JavaScript client
+Do not submit private datasets, raw observations, policy payloads, real user images, biometric templates, credentials or sensitive logs to this repository. Only authorized, sanitized aggregate evidence may be published. Keep generated evidence byte-identical to its source; correct it through the Benchmark workflow rather than editing reports manually.
 
-<hr>
+## Security
 
-<h2>Contribution principles</h2>
-
-All contributions should follow these principles:
-
-- privacy-first design
-- no unnecessary data persistence
-- explicit API contracts
-- reproducible behavior
-- transparent model and benchmark documentation
-- no hidden claims about legal or certified identity verification
-
-<hr>
-
-<h2>Documentation rules</h2>
-
-Documentation should be placed where it belongs:
-
-- global concepts belong in this repository
-- repository-specific usage belongs in the related repository
-- model details belong in the repository using the model
-- benchmark details belong in the repository running the benchmark
-- changelogs belong in each technical repository
-
-Avoid duplicating the same explanation across repositories.
-
-<hr>
-
-<h2>Pull request guidelines</h2>
-
-- keep changes focused
-- explain why the change is needed
-- update documentation when behavior changes
-- avoid large unrelated edits
-- use clear commit messages
-
-<hr>
-
-<h2>Commit conventions</h2>
-
-Use concise commit messages:
-
-```text
-docs: update scoring documentation
-feat: add proof-friendly claim format
-fix: correct repository link
-refactor: simplify documentation structure
-chore: update project metadata
-```
-
-<hr>
-
-<h2>Scientific and model references</h2>
-
-When adding model, dataset or benchmark claims:
-
-- cite the source
-- mention the model or dataset license when known
-- separate project validation from upstream benchmark claims
-- document limitations clearly
-
-<hr>
-
-<h2>Security and privacy</h2>
-
-Do not publish:
-
-- real user images
-- biometric templates
-- private datasets
-- credentials
-- API keys
-- internal logs containing sensitive data
+Follow the [Security policy](SECURITY.md) for private vulnerability reporting. Public issues and pull requests must not expose sensitive data or unremediated exploit details.

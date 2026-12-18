@@ -1,108 +1,41 @@
-<h1>Age Decision</h1>
+# Age Decision
 
-<p>
-  <img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License">
-  <img src="https://img.shields.io/badge/privacy-first-green" alt="Privacy First">
-  <img src="https://img.shields.io/badge/decision-probabilistic-purple" alt="Probabilistic Decision">
-  <img src="https://img.shields.io/badge/status-open%20source-black" alt="Open Source">
-</p>
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+![Privacy-first](https://img.shields.io/badge/privacy-first-green)
+![Probabilistic decisions](https://img.shields.io/badge/decision-probabilistic-purple)
 
-<h2>What is Age Decision</h2>
+Age Decision is a privacy-first, probabilistic age-assurance system maintained by Credona. It evaluates whether an individual is likely to meet a requested minimum age and can incorporate still-image presentation attack detection (PAD), without performing identity verification.
 
+The system returns an eligibility decision, including an inconclusive outcome when appropriate. It may support age gating and privacy-preserving eligibility checks, or act as a pre-filter in a stronger verification workflow. It does not prove a person's real age, identity or legal status, provide certified liveness, or replace identity verification where required.
 
-Age Decision is a privacy-first age decision system designed to determine whether a user is likely above or below a threshold (e.g. 18), without performing identity verification.
+## Components
 
-It provides probabilistic decisions that can be used as a pre-filter before stronger verification systems.
+| Repository | Responsibility |
+|---|---|
+| [Core](https://github.com/credona/age-decision-core) | Age decision and public decision score |
+| [AntiSpoof](https://github.com/credona/age-decision-antispoof) | Still-image PAD |
+| [API](https://github.com/credona/age-decision-api) | Verification orchestration and public response |
+| [JS SDK](https://github.com/credona/age-decision-js) | Typed JavaScript and TypeScript client |
+| This repository | Shared documentation and roadmap |
+| Benchmark (private) | Evaluation, calibration, reproducibility and internal qualification |
 
-<hr>
+Use the API or SDK repository for installation, integration and the applicable versioned contract. Core and AntiSpoof can be studied separately. See the [architecture](docs/architecture.md) and [repository map](docs/repositories.md) for responsibility boundaries.
 
-<h2>What it is NOT</h2>
+## Documentation
 
-Age Decision does NOT:
-- prove legal age
-- perform identity verification
-- perform biometric authentication
-- replace KYC systems
+| Topic | Reference |
+|---|---|
+| Architecture and contracts | [Architecture](docs/architecture.md) · [Scoring](docs/scoring.md) · [Glossary](docs/glossary.md) |
+| Privacy and proof readiness | [Privacy](docs/privacy.md) · [Proof readiness](docs/zero-knowledge.md) |
+| Evaluation and research | [Benchmark methodology](docs/benchmarks/README.md) · [Research](docs/research.md) |
+| Project direction | [Roadmap](ROADMAP.md) · [Governance](GOVERNANCE.md) |
 
-<hr>
+The v2.6.0 documentation describes the evaluation methodology and software capabilities. Experimental reports are retained in the private Benchmark pending confirmation of the applicable publication rights. Software qualification does not establish independent scientific certification, production readiness or regulatory compliance.
 
-<h2>Typical use cases</h2>
+## Contributing and security
 
-- age gating before KYC
-- reducing cost of identity verification providers
-- filtering obviously underage users
-- privacy-preserving eligibility checks
+See [Contributing](CONTRIBUTING.md) and the [Security policy](SECURITY.md). Report vulnerabilities privately. Do not submit real user images, private datasets or sensitive inference data in public issues.
 
-<hr>
+## License
 
-<h2>Quick start</h2>
-
-Choose your entry point:
-
-1. API usage  
-   https://github.com/credona/age-decision-api
-
-2. JavaScript SDK  
-   https://github.com/credona/age-decision-js
-
-3. Core decision logic  
-   https://github.com/credona/age-decision-core
-
-4. Anti-spoof protection  
-   https://github.com/credona/age-decision-antispoof
-
-<hr>
-
-<h2>Repositories</h2>
-
-- Core: https://github.com/credona/age-decision-core
-- AntiSpoof: https://github.com/credona/age-decision-antispoof
-- API: https://github.com/credona/age-decision-api
-- JS SDK: https://github.com/credona/age-decision-js
-
-<hr>
-
-<h2>System overview</h2>
-
-Age Decision is composed of four repositories:
-
-- `age-decision-core`: age estimation and decision policy
-- `age-decision-antispoof`: still-image anti-spoofing analysis
-- `age-decision-api`: public gateway and decision aggregation
-- `age-decision-js`: TypeScript and JavaScript client SDK
-
-<hr>
-
-<h2>Documentation</h2>
-
-- Architecture: docs/architecture.md
-- Privacy: docs/privacy.md
-- Scoring: docs/scoring.md
-- Zero Knowledge: docs/zero-knowledge.md
-- Research and references: docs/research.md
-- Repository map: docs/repositories.md
-- Governance: CONTRIBUTING.md
-
-<hr>
-
-<h2>Roadmap</h2>
-
-See ROADMAP.md.
-
-<hr>
-
-<h2>Contributing</h2>
-
-See CONTRIBUTING.md.
-
-<hr>
-
-<h2>Security</h2>
-
-See SECURITY.md.
-
-<hr>
-
-<h2>License</h2>
-
-This project is released under the Apache License 2.0.
+Project code and documentation are released under the [Apache License 2.0](LICENSE), subject to applicable third-party terms. Dataset and model rights are separate from the project license.

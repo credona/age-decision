@@ -1,86 +1,45 @@
-# Calibration Reporting
+# Calibration and scientific evaluation
 
-Calibration reporting describes how public scores behave on documented datasets.
+Calibration is a versioned decision-policy lifecycle, separate from model training and component software releases. Public summaries describe scope, validation status and limitations, never private policy parameters or score distributions.
 
-It does not expose raw model outputs, internal thresholds, score components, or calibration internals.
+## Candidate lifecycle
 
-## Purpose
+Declare the objective, candidate search and acceptance protocol before selection. Select on calibration data, freeze the candidate, bind its provenance and evaluate on separate validation data. Protect independent holdout data from selection. Promote only candidates with the required evidence; record model, service and contract compatibility, integrity, activation, archival and rollback. Policy signing and verification are separate from empirical acceptance. The SDK does not consume private policies.
 
-Calibration reports help evaluate whether public scores are stable, monotonic, and interpretable across benchmark datasets.
+| Component | v2.6.0 software capability |
+|---|---|
+| Core | Candidate selection, freeze, validation and signed-policy runtime consumption. |
+| AntiSpoof | Calibration search, freeze, validation and signed distribution contracts; runtime policy support. |
+| API | Runtime fusion-policy support and integration tests. |
 
-## Dataset separation
+These capabilities do not imply scientific acceptance, independent holdout evidence or permission to activate a particular calibration.
 
-Calibration and test data must remain separated.
+A public default configuration is not necessarily a scientifically calibrated public reference policy. A validated private policy is not proof of globally optimal parameters or calibrated probabilities. Real-data PAD and fusion research, public reference calibration and independent validation remain ongoing.
 
-The calibration split is used to define or validate calibration behavior.
+## Age-decision evaluation
 
-The test split is used to report final benchmark behavior.
+An age-decision protocol declares its exact-age range and requested minimum ages before evaluation. The expected eligibility is defined by the labeled age and requested boundary. Evaluate the three-way result against binary eligibility; report exact-age and boundary groups with their own support. A populated cell does not establish adequate statistical power.
 
-A report must clearly state which split was used.
+| Metric | Numerator | Denominator |
+|---|---|---|
+| Correct allow | Eligible observations with `allow` | All eligible observations |
+| False deny | Eligible observations with `deny` | All eligible observations |
+| Correct deny | Ineligible observations with `deny` | All ineligible observations |
+| False allow | Ineligible observations with `allow` | All ineligible observations |
+| Inconclusive | Observations with `inconclusive` | All observations |
 
-## Public score reporting
+Per-age outcome distributions use all observations in that age group. Do not add conditional error rates with different denominators to obtain a global error probability. Zero support means unavailable, not zero error. Wilson intervals at nominal 95% confidence quantify sampling uncertainty under their assumptions; they do not correct selection bias, contamination, dependence or multiple comparisons. Ranges across policies are not confidence intervals and must not be combined into one confusion matrix. Keep separate report generations distinct when their contents or provenance differ.
 
-Only public scores that belong to the public contract may be reported.
+## Fairness
 
-For v2.6.0, reports may cover:
+Use documented dataset labels for age, sex, ethnicity and their supported pairwise intersections. Record group support, outcome distributions, eligibility-conditioned error rates, inconclusive rate and uncertainty. Require adequate group and metric-denominator support; compare supported groups within a declared dimension. Where comparison is unavailable, state that explicitly. Exploratory disparities and sparse intersections cannot establish absence of bias or population-wide fairness. Publish aggregates only when authorized; never expose individual labels or observations.
 
-- cred_decision_score
-- cred_antispoof_score
-- cred_global_score
+## Presentation attack detection and fusion
 
-Reports must use aggregate statistics only.
+Separate bona fide presentations from physical attack classes and from digital injection, replay and session-integrity threats. Measure attack errors and bona fide errors with separate denominators and report attack class, support, acquisition failures and limitations where permitted. Synthetic observations support development but cannot independently qualify physical attacks.
 
-## Monotonicity
+Fusion research requires paired observations with compatible model and policy identities, ground truth for eligibility and presentation authenticity, and a declared fusion rule. Compare combined error rates and inconclusive outcomes, accounting for component error dependence. A binary PAD response or successful integration test is not a measured PAD detection rate or end-to-end accuracy result.
 
-A calibration report should verify that stronger model evidence does not produce a weaker public score.
+## Reporting
 
-The report must not expose the raw model evidence used to perform this validation.
-
-## Stability
-
-A calibration report should measure whether small input variations produce bounded public score changes.
-
-Examples:
-
-- resize variation
-- compression variation
-- lighting variation
-- deterministic repeated execution
-
-Only aggregate stability metrics may be published.
-
-## Distribution
-
-Reports may include public score distributions.
-
-Allowed examples:
-
-- histogram buckets
-- mean
-- median
-- p95
-- public decision distribution
-
-Forbidden examples:
-
-- raw per-sample score list
-- raw model outputs
-- internal score components
-- private thresholds
-
-## Limitations
-
-Every calibration report must describe:
-
-- dataset limitations
-- known demographic bias risks
-- sample count
-- dataset license
-- machine characteristics
-- benchmark version
-- service version
-- contract version
-
-## Privacy
-
-Calibration reports must never include images, base64 payloads, raw downstream responses, model paths, internal thresholds, or raw model scores.
+See [Dataset usage](DATASET_USAGE.md) for corpus eligibility and publication rights. Publish aggregate decision metrics, uncertainty, sample support and sanitized provenance only; public API score fields do not authorize score publication in benchmark artifacts.

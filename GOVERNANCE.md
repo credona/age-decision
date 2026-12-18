@@ -1,65 +1,19 @@
-<h1>Governance</h1>
+# Governance
 
-Age Decision is maintained by Credona.
+Age Decision is maintained by Credona. The project separates public software and documentation from private scientific evidence and operational services.
 
-This document defines how the ecosystem is organized.
+## Ownership
 
-<hr>
+The [repository map](docs/repositories.md) defines responsibility boundaries. This repository owns the shared documentation and single [roadmap](ROADMAP.md). Component repositories own their implementation, tests, metadata and changelogs. The private Benchmark owns scientific evaluation, calibration governance and internal qualification evidence; it does not serve production inference.
 
-<h2>Repository roles</h2>
+## Decisions and compatibility
 
-- `age-decision`: global documentation and project coordination
-- `age-decision-core`: age estimation service
-- `age-decision-antispoof`: anti-spoofing service
-- `age-decision-api`: public gateway
-- `age-decision-js`: JavaScript and TypeScript SDK
+Decisions are probabilistic eligibility signals, not proof of age or identity. Core and API support an inconclusive outcome; an inconclusive result must not be interpreted as permission. Public fields and their semantics are governed by the versioned component contracts. Changes to behavior and compatibility must be documented and qualified. Declared compatibility is not a substitute for testing the selected versions together.
 
-<hr>
+## Releases
 
-<h2>Documentation ownership</h2>
+The existing component release workflows remain authoritative until the release orchestrator is integrated. The future orchestrator will coordinate versioning, qualification and publication, while tests remain in their owning repositories. The roadmap states the release policy; there is no duplicate private roadmap. Calibration policies and scientific campaigns have their own provenance and acceptance decisions, independent of software versioning.
 
-Global concepts are maintained in this repository.
+## Review
 
-Technical implementation details are maintained in the relevant technical repository.
-
-This avoids duplicated documentation and keeps each repository focused.
-
-<hr>
-
-<h2>Decision model</h2>
-
-Public decisions are probabilistic.
-
-The system should never claim to prove a person's real age, identity or legal status.
-
-The project may expose scores and metadata to help downstream systems decide how to handle uncertainty.
-
-<hr>
-
-<h2>Compatibility policy</h2>
-
-Public API fields should remain stable once adopted by downstream repositories.
-
-When a field is renamed, a temporary compatibility alias may be kept during a transition period.
-
-Breaking changes should be documented in the relevant repository changelog.
-
-<hr>
-
-<h2>Release ownership</h2>
-
-Each technical repository owns its own release lifecycle.
-
-The central repository tracks project direction but does not replace per-repository changelogs.
-
-<hr>
-
-<h2>Contribution review</h2>
-
-Changes should be reviewed for:
-
-- privacy impact
-- API compatibility
-- reproducibility
-- documentation clarity
-- model and benchmark transparency
+Changes must be reviewed for privacy, compatibility, security, reproducibility and documentation clarity. Scientific claims must match their experimental scope. Publication requires both sanitization and permission to disclose dataset-derived results. Internal benchmark certification is not external accreditation or approval to deploy. Deployment, customer authorization and commercial operations are separate Credona responsibilities.
