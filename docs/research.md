@@ -1,91 +1,21 @@
-<h1>Research and References</h1>
+# Research and references
 
-This document tracks model, dataset and research references used by the Age Decision ecosystem.
+Age Decision evaluates model and system behavior separately from software correctness. Research is continuous, before, during and after the pilot; it is not tied to a dedicated software release.
 
-Model-specific implementation details remain in the repositories that use them.
+## Models and related work
 
-<hr>
+| Area | References and scope |
+|---|---|
+| Face detection | [YuNet / OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) — face localization, not identity recognition. |
+| Age estimation | Core uses ONNX inference. See its versioned model metadata for exact model identity; [MobileNetV2](https://arxiv.org/abs/1801.04381) is a related architecture reference, not evidence of the deployed model's training corpus. |
+| Presentation attack detection | AntiSpoof uses MiniFASNet-style inference and image heuristics. See the component model documentation; [face anti-spoofing survey](https://arxiv.org/abs/2106.14948) and [CelebA-Spoof](https://arxiv.org/abs/2007.12342) are field references. |
 
-<h2>Face detection</h2>
+These references are not proof of training-data independence, dataset access, usage permission or measured Age Decision performance.
 
-Age Decision Core currently uses YuNet for face detection.
+## Evidence and limits
 
-Reference:
+The v2.6.0 software provides evaluation and calibration capabilities. Experimental results are retained in the private Benchmark pending publication-rights review. No independent scientific validation, measured fairness, robustness, stability, PAD accuracy or production performance is claimed in this documentation. Drift preparation is not production monitoring.
 
-- OpenCV Zoo - YuNet face detection
-- https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+Image quality, lighting, sensors, compression, pose, occlusion, demographic representation, label uncertainty, distribution shift and attacks can affect outcomes. Still-image PAD cannot establish resistance to all physical presentation attacks or digital injection and replay.
 
-Notes:
-
-- YuNet is a lightweight face detection model published through OpenCV Zoo.
-- The model is used for face localization, not identity recognition.
-
-<hr>
-
-<h2>Age estimation</h2>
-
-Age Decision Core currently uses an ONNX age estimation model.
-
-The current implementation is designed to support multiple ONNX output formats.
-
-Related architecture reference:
-
-- MobileNetV2: Inverted Residuals and Linear Bottlenecks
-- https://arxiv.org/abs/1801.04381
-
-Notes:
-
-- Age estimation is probabilistic.
-- The output should not be interpreted as proof of real age.
-- Calibration and benchmark documentation must remain explicit.
-
-<hr>
-
-<h2>Face anti-spoofing</h2>
-
-Age Decision AntiSpoof currently uses MiniFASNet-style inference and image heuristics.
-
-General field reference:
-
-- Deep Learning for Face Anti-Spoofing: A Survey
-- https://arxiv.org/abs/2106.14948
-
-Dataset reference:
-
-- CelebA-Spoof: Large-Scale Face Anti-Spoofing Dataset with Rich Annotations
-- https://arxiv.org/abs/2007.12342
-
-Notes:
-
-- Anti-spoofing is not equivalent to certified liveness.
-- Still-image anti-spoofing has known limitations against advanced replay and injection attacks.
-- Larger and more diverse validation datasets are needed before strong production claims.
-
-<hr>
-
-<h2>Benchmark transparency</h2>
-
-Benchmark claims should clearly separate:
-
-- upstream model claims
-- local project validation
-- synthetic tests
-- integration tests
-- production performance
-
-<hr>
-
-<h2>Scientific limitations</h2>
-
-Age estimation and anti-spoofing models may be affected by:
-
-- image quality
-- lighting
-- camera sensor
-- compression
-- demographic bias
-- pose and occlusion
-- domain shift
-- adversarial or replay attacks
-
-These limitations must remain visible in public documentation.
+The [benchmark methodology](benchmarks/README.md) describes the evaluation programme. Model and dataset licensing remains separate from the project's software license.

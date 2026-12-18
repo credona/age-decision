@@ -1,102 +1,31 @@
-<h1>Scoring</h1>
+# Decisions and scoring
 
-Age Decision uses separate public scores for separate responsibilities.
+Age Decision provides probabilistic eligibility decisions, not a person's estimated age or proof of identity. The requested minimum age is a public contract input; it is distinct from private policy parameters.
 
-Scores are public decision support signals. They are not legal proof, identity proof, biometric proof, or certified compliance results.
+## Decision vocabulary
 
-<hr>
+| Service | Public decision values | Meaning |
+|---|---|---|
+| Core | `allow`, `deny`, `inconclusive` | Age eligibility assessment against the requested minimum age |
+| AntiSpoof | `allow`, `deny` | Binary presentation attack check, not an age decision |
+| API | `allow`, `deny`, `inconclusive` | Orchestrated verification result |
 
-<h2>Score ownership</h2>
+An inconclusive result is not permission. API must preserve Core uncertainty when the applicable PAD check allows it; a successful PAD check alone does not establish age eligibility. Use the applicable versioned contract for exact response semantics and error handling.
 
-<h3>cred_decision_score</h3>
+## Public score ownership
 
-Produced by Age Decision Core.
+| Score | Owner | Interpretation |
+|---|---|---|
+| `cred_decision_score` | Core | Public age-decision support signal |
+| `cred_antispoof_score` | AntiSpoof | Public PAD-decision support signal |
+| `cred_global_score` | API | Public combined verification support signal |
 
-It represents the public credibility of the age threshold decision.
+Scores are contract-defined values, not raw model confidence, estimated age or probabilities of correctness. A score alone must not replace the decision, reason codes or an integrator's acceptance policy. The legacy `cred_score` alias is not part of the public v2 contract.
 
-It is derived from a versioned scoring policy using public-safe factors such as signal quality category and threshold separation category.
+The v2.5 scoring documentation described a conservative minimum of required public signals for the global score. v2.6 adds runtime calibration/fusion-policy support; the exact versioned service contract and active policy govern behavior. Do not assume one historical formula describes every calibrated configuration.
 
-It must not expose:
+## Calibration and evaluation
 
-- estimated age
-- raw confidence
-- raw model scores
-- threshold distance
-- internal thresholds
+Scoring and calibration belong to their owning domain policies. Internal boundaries, raw evidence, margins and private policy payloads must not appear in public runtime metadata or benchmark reports. The SDK receives only the public contract. An accepted calibration candidate does not prove probability calibration or independent generalization.
 
-<h3>cred_antispoof_score</h3>
-
-Produced by Age Decision AntiSpoof.
-
-It represents the public credibility of the still-image presentation attack decision.
-
-It is derived from a versioned scoring policy and calibration method.
-
-It must not expose:
-
-- raw logits
-- spoof score
-- liveness score
-- heuristic internals
-- internal threshold
-- raw calibration details
-
-<h3>cred_global_score</h3>
-
-Produced by Age Decision API.
-
-It represents the public global score after downstream checks are normalized.
-
-The v2.5 policy is conservative:
-
-<pre>
-cred_global_score = min(cred_decision_score, cred_antispoof_score)
-</pre>
-
-This means the weakest required public signal determines the global score.
-
-<hr>
-
-<h2>Versioned scoring policies</h2>
-
-Each scoring policy must have a stable policy identifier.
-
-Current policy identifiers:
-
-<pre>
-credona.age.threshold-margin.v1
-credona.antispoof.fusion-threshold.v1
-credona.api.global-min-score.v1
-</pre>
-
-Policy configuration belongs to domain scoring policy code, not public runtime configuration.
-
-<hr>
-
-<h2>Interpretation</h2>
-
-A high score means the public decision signal is stronger.
-
-A low score means the decision should be treated with caution or routed to a stricter verification flow.
-
-The score should never be used alone.
-
-Recommended inputs for integrators:
-
-- public decision
-- public reason
-- public score
-- privacy metadata
-- local regulatory requirements
-
-<hr>
-
-<h2>Removed aliases</h2>
-
-The legacy field <code>cred_score</code> is not part of the public v2.5 contract.
-
-Integrations must use explicit score names:
-
-- <code>cred_decision_score</code>
-- <code>cred_antispoof_score</code>
-- <code>cred_global_score</code>
+See [Calibration reporting](benchmarks/CALIBRATION_REPORTING.md) for selection, validation and statistical interpretation, and [Privacy](privacy.md) for the disclosure boundary.

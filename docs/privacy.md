@@ -1,107 +1,27 @@
-<h1>Privacy</h1>
+# Privacy
 
-Age Decision is designed around privacy-first processing.
+Age Decision minimizes data handling by design. These are engineering requirements; their presence in documentation or tests does not establish that every deployment meets them.
 
-This does not remove all risk. It means sensitive data handling is explicit, minimized, and tested.
+## Runtime processing
 
-<hr>
+Inference services process submitted images without retaining them. Do not store biometric templates, image content, base64 payloads, raw inference outputs or unfiltered downstream responses. Core and AntiSpoof own inference; API orchestrates and filters results; the SDK remains a client. Privacy guarantees must not be disabled by runtime flags.
 
-<h2>Privacy goals</h2>
+## Public responses and logs
 
-- avoid storing raw images
-- avoid storing biometric templates
-- avoid logging image contents
-- avoid exposing downstream internals
-- keep processing ephemeral where possible
-- expose only normalized public response structures
-- enforce public response filtering before returning data
+| Allowed when part of the relevant contract | Excluded |
+|---|---|
+| Public decision, reason codes, requested minimum age, normalized checks | Estimated age, raw confidence, raw model scores, internal decision boundaries, private calibration parameters |
+| Public Credona scores, privacy and proof-ready metadata | Raw inputs, images, biometric templates, model runtime paths, downstream internals |
+| Request/correlation IDs, sanitized operational events and error codes | Unfiltered exceptions, sensitive paths, credentials, tokens and raw payloads |
 
-<hr>
+Public scores and the requested minimum age are not raw inference outputs or private policy parameters. Logging must remain minimal and privacy-safe. Public contract filtering and log tests belong to the owning component.
 
-<h2>Data handling model</h2>
+## Benchmark separation
 
-Uploaded images are intended to be processed in memory by the relevant service.
+The private Benchmark may handle authorized experimental observations and calibration policies in a controlled research environment. They do not form part of the runtime public contract. Public benchmark evidence is more restrictive than public API responses: it contains sanitized aggregate decision metrics, permitted dataset and machine metadata, hashes and qualification statuses, not individual observations, scores or calibration internals. Dataset access and publication rights must be reviewed separately from privacy validation.
 
-The API gateway orchestrates requests and must not persist uploaded content.
+See [Dataset usage](benchmarks/DATASET_USAGE.md) and [Benchmark methodology](benchmarks/README.md).
 
-Core and AntiSpoof own inference.
+## Deployment and use
 
-The API owns orchestration and global decision aggregation.
-
-The SDK only consumes the public API contract.
-
-<hr>
-
-<h2>Public response policy</h2>
-
-Public responses must not expose:
-
-- estimated age
-- raw confidence
-- raw model scores
-- internal thresholds
-- threshold distance
-- downstream raw responses
-- raw payloads
-- image bytes
-- image paths
-- base64 payloads
-
-Allowed public response fields include:
-
-- public decision
-- public reason
-- public Credona scores when part of the contract
-- spoof_check_required
-- normalized public structures
-- privacy metadata
-- proof-ready metadata
-
-<hr>
-
-<h2>Logging policy</h2>
-
-Logs must contain operational metadata only.
-
-Allowed log fields:
-
-- request_id
-- correlation_id
-- event
-- public decision
-- public reason codes
-- sanitized error codes
-
-Forbidden log fields:
-
-- raw image bytes
-- image paths
-- base64 payloads
-- raw payloads
-- estimated age
-- confidence
-- internal scores
-- internal thresholds
-- downstream raw responses
-- unfiltered metadata
-- full downstream exception traces
-
-Every Python service handling sensitive data must include privacy-safe log tests.
-
-<hr>
-
-<h2>What the system does not do</h2>
-
-Age Decision does not provide:
-
-- identity verification
-- face recognition
-- document verification
-- legal age proof
-- certified KYC workflow
-
-<hr>
-
-<h2>Integrator responsibility</h2>
-
-Deployers must ensure that reverse proxies, object storage, external logs, tracing tools, metrics systems, and monitoring systems do not persist sensitive user data unintentionally.
+Integrators must prevent unintended persistence in proxies, caches, logs, storage, tracing and monitoring systems. Define access, purpose, retention and deletion policies for any operational metadata separately. Verification must be initiated by the end user. Age Decision does not identify a person, prove legal age or guarantee compliance with a particular use case.
